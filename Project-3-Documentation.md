@@ -1,3 +1,5 @@
+### Mediawiki setup
+
 For this project I used u1 and u3 as two load balanced and redundant databases.
 u1 has an IP of 10.0.5.21 and u3 has an IP of 10.0.5.23
 
