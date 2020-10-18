@@ -55,3 +55,55 @@ $ systemctl restart apache2
 
 
 ### Creating the Master and Slave configuration
+Type the following command and change the file to align with the following:
+
+$ sudo vi /etc/mysql/mysql.cnf
+
+server-id = 1
+
+log_bin = /var/log/mysql/mysql-bin.log
+
+$ sudo systemctl restart mysql
+
+$ sudo mysql -u root -p 
+
+> GRANT REPLICATION SLAVE ON *.* TO 'slave_user'@'%' IDENTIFIED BY '-----------'
+
+> FLUSH PRIVILEGES;
+
+> USE PROJECT3;
+
+> FLUSH TABLES WITH READ LOCK;
+
+> SHOW MASTER STATUS;
+
+> EXIT;
+
+This will give you a readout with the position of the mysql-bin.000001 file. Write this down as you will need to match it on the slave server. 
+
+
+$ sudo mysqldump -u root -p --opt PROJECT3 > PROJECT3.sql
+
+Transfer the PROJECT3.sql file to the slave computer and perform the following action. 
+
+$ sudo mysql -u root -p PROJECT3 < PROJECT3.sql
+
+$ sudo vi /etc/mysql/mysql.cnf
+
+Add the following lines at the bottom of the file:
+
+relay-log = /var/log/mysql/mysql-relay-bin.log
+
+log_bin = /var/log/mysql/mysql-bin.log
+
+binlog_do_db = newdatabase
+
+exit the file and save. Then run the following commands:
+
+$ sudo systemctl reload apache2
+
+$ sudo mysql -u root -p
+
+> CHANGE MASTER TO MASTER_HOST='10.0.5.21',MASTER_USER='slave_user',MASTER_PASSWORD='password',MASTER_LOG_FILE='mysql-bin.000001',MASTER_LOG_POS=6;
+
+> START SLAVE;
