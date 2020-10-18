@@ -51,3 +51,7 @@ $ sudo a2ensite mediawiki.conf
 $ sudo dissite 000-default.conf
 
 $ systemctl restart apache2
+
+
+
+### Creating the Master and Slave configuration
