@@ -16,3 +16,6 @@ Added max write for both systems
 These log alarms were all set to static and were checked for the security group Default_CloudWatch_Alarms_Topic group, which forwards logs to my email for analysis. These were set slightly above their normal operating thresholds looking for exceeding data.
 ### Implemented the Cloudtrail service
 This service was configured with the management-events log group, which points to both the EC2 and the CloudWatch services. This allowed for the implementation of the advanced monitoring. The advanced monitoring looks for error and malware flags which automatically show up in the dashboard environment.
+
+
+Video: https://drive.google.com/file/d/1aIu-Or5UdTG4PKzCRHznjxrrvjudJaFH/view?usp=sharing
